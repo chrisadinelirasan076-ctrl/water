@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Poultry Water | Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">💧</div><div><b>Smart Poultry</b><small>WATER MANAGEMENT</small></div></div>
+  <div class="farm"><span class="farm-icon">⌂</span><div><small>FARM LOCATION</small><b>Demo Poultry Farm</b></div><span class="chev">⌄</span></div>
+  <p class="nav-label">WORKSPACE</p>
+  <nav>
+    <a class="nav active" href="#overview"><span>▦</span>Dashboard</a>
+    <a class="nav" href="#water"><span>◉</span>Live Water Monitoring <i class="dot"></i></a>
+    <a class="nav" href="#treatment"><span>⚙</span>Water Treatment</a>
+    <a class="nav" href="#analytics"><span>▥</span>Analytics &amp; Trends</a>
+    <a class="nav" href="#history"><span>▤</span>Water Quality History</a>
+    <a class="nav" href="#devices"><span>⌁</span>Device Status</a>
+  </nav>
+  <p class="nav-label second">MANAGEMENT</p>
+  <nav><a class="nav" href="#settings"><span>⚙</span>Threshold Settings</a><a class="nav" href="#reports"><span>▧</span>Reports</a></nav>
+  <div class="side-bottom"><div class="help"><div class="help-mark">?</div><b>Need assistance?</b><p>Review system guidance and water-quality monitoring information.</p><a href="#" class="feedback" data-message="User guide preview selected.">View user guide →</a></div>
+  <div class="user"><div class="avatar">AD</div><div><b>Admin User</b><small>Farm Administrator</small></div><span>•••</span></div></div>
+</aside>
+<main class="main" id="overview">
+<header class="topbar"><div>Workspace <span>/</span> <b>Dashboard</b></div><div class="top-right"><span class="online"><i></i> System online</span><button id="alertsBtn" class="bell" title="Notifications">♧<em></em></button><span class="date">Tuesday, December 8, 2026</span></div></header>
+<section class="welcome"><div><p class="eyebrow">WATER QUALITY OVERVIEW</p><h1>Good day, Admin <span>☀</span></h1><p class="muted">Monitor your poultry drinking water and treatment system in one place.</p></div><div class="actions"><button class="btn light" id="exportBtn">⇩ &nbsp; Export report</button><button class="btn primary" id="manualBtn">＋ &nbsp; Add manual reading</button></div></section>
+<section class="stats">
+ <article class="stat"><div class="stat-head"><span class="ico aqua">◉</span><span class="pill green-pill">● Normal</span></div><p>Overall water quality</p><strong id="overallValue">Normal</strong><small>Based on current sample readings</small></article>
+ <article class="stat"><div class="stat-head"><span class="ico blue">⌁</span><span class="pill soft">LIVE SENSOR</span></div><p>Water temperature</p><strong id="tempValue">26.4 <small>°C</small></strong><small>DS18B20 temperature sensor</small></article>
+ <article class="stat"><div class="stat-head"><span class="ico purple">◌</span><span class="pill soft">CURRENT</span></div><p>Total dissolved solids</p><strong id="tdsValue">285 <small>ppm</small></strong><small>Within configured threshold</small></article>
+ <article class="stat"><div class="stat-head"><span class="ico orange">≋</span><span class="pill amber-pill">Needs attention</span></div><p>Water consumption today</p><strong>186 <small>L</small></strong><small>Estimated from flow sensor</small></article>
+</section>
+<section class="grid top-grid">
+ <article class="panel monitoring" id="water">
+  <div class="panel-title"><div><h2>Live water quality monitoring</h2><p>Current readings from the storage tank</p></div><span class="live"><i></i> LIVE PREVIEW</span></div>
+  <div class="metrics">
+   <div class="metric"><div class="metric-label"><span>pH LEVEL</span><span class="mini aqua">◉</span></div><b id="phValue">7.2</b><small>Target: 6.5 – 8.5</small><div class="bar"><i style="width:62%"></i></div><em class="good">Normal range</em></div>
+   <div class="metric"><div class="metric-label"><span>TDS</span><span class="mini purple">◌</span></div><b id="tdsMetric">285 <small>ppm</small></b><small>Configured max: 500 ppm</small><div class="bar"><i style="width:57%"></i></div><em class="good">Normal range</em></div>
+   <div class="metric"><div class="metric-label"><span>TURBIDITY</span><span class="mini orange">≋</span></div><b id="turbValue">2.1 <small>NTU</small></b><small>Configured max: 5 NTU</small><div class="bar"><i style="width:42%"></i></div><em class="good">Normal range</em></div>
+   <div class="metric"><div class="metric-label"><span>TEMPERATURE</span><span class="mini blue">♨</span></div><b id="tempMetric">26.4 <small>°C</small></b><small>Current tank temperature</small><div class="bar"><i style="width:66%"></i></div><em class="good">Normal range</em></div>
+  </div>
+  <div class="monitor-foot"><span><i class="dot"></i> ESP32 connected</span><span>Last updated: <b id="lastUpdated">10:42:18 AM</b></span><a href="#history">View readings ↓</a></div>
+ </article>
+ <article class="panel status-panel">
+  <div class="panel-title"><div><h2>Water quality status</h2><p>Classification based on configured limits</p></div><button class="dots feedback" data-message="Status panel options preview.">•••</button></div>
+  <div class="status-display"><div class="status-ring"><div><b id="statusCount">4/4</b><small>Parameters<br>within range</small></div></div><div class="status-legend"><div><i class="sq green-bg"></i><span>Normal</span><b id="normalCount">4</b></div><div><i class="sq amber-bg"></i><span>Warning</span><b id="warningCount">0</b></div><div><i class="sq red-bg"></i><span>Critical</span><b id="criticalCount">0</b></div></div></div>
+  <div class="status-note" id="statusNote"><span>✓</span><div><b>Water quality is normal</b><small>All displayed parameters are within demo limits.</small></div></div>
+ </article>
+</section>
+<section class="grid mid-grid">
+ <article class="panel analytics" id="analytics">
+  <div class="panel-title"><div><h2>Water quality trends</h2><p>Average parameter readings over time</p></div><select id="period"><option>Last 7 days</option><option>Last 30 days</option><option>This month</option></select></div>
+  <div class="chart-top"><div><b>7.2</b><span class="pill green-pill">Stable</span><small>Average pH level</small></div><div class="chart-legend"><span><i class="line-key"></i> pH level</span><span><i class="line-key blue-key"></i> TDS trend</span></div></div>
+  <div class="chart"><div class="y-axis"><span>9.0</span><span>8.0</span><span>7.0</span><span>6.0</span><span>5.0</span></div><div class="plot"><div class="gridline"></div><div class="gridline"></div><div class="gridline"></div><div class="gridline"></div><div class="gridline"></div><svg viewBox="0 0 640 160" preserveAspectRatio="none"><path d="M0 82 C45 75 60 91 105 78 S165 67 210 76 S270 88 315 72 S375 66 420 73 S480 57 525 66 S590 58 640 61" fill="none" stroke="#4b9b68" stroke-width="3" stroke-linecap="round"/><path d="M0 118 C45 110 60 119 105 108 S165 113 210 102 S270 109 315 100 S375 92 420 99 S480 88 525 94 S590 82 640 86" fill="none" stroke="#7ca9c9" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 4"/></svg><div class="x-axis"><span>Dec 02</span><span>Dec 03</span><span>Dec 04</span><span>Dec 05</span><span>Dec 06</span><span>Dec 07</span><span>Dec 08</span></div></div></div>
+ </article>
+ <article class="panel treatment" id="treatment">
+  <div class="panel-title"><div><h2>Automated treatment unit</h2><p>Filtration and water-line control status</p></div><span class="pill green-pill" id="treatmentPill">● Standby</span></div>
+  <div class="treat-flow"><div class="flow-step"><span class="flow-icon">▤</span><b>Storage tank</b><small>Water input</small></div><span class="arrow">→</span><div class="flow-step"><span class="flow-icon">▥</span><b>Filter unit</b><small>Sediment + carbon</small></div><span class="arrow">→</span><div class="flow-step"><span class="flow-icon">♧</span><b>Water line</b><small>Release check</small></div></div>
+  <div class="device-control"><div><span class="device-symbol">◉</span><div><b>Water pump</b><small id="pumpState">Inactive · Standby</small></div></div><span class="toggle" id="pumpToggle" role="switch" aria-checked="false" tabindex="0"></span></div>
+  <div class="device-control"><div><span class="device-symbol valve">⌁</span><div><b>Solenoid valve</b><small id="valveState">Drinking line · Open</small></div></div><span class="valve-badge" id="valveBadge">OPEN</span></div>
+  <div class="treat-foot"><span><i class="dot"></i> Controller: ESP32 online</span><button id="treatmentBtn" class="text-btn">View treatment log →</button></div>
+ </article>
+</section>
+<section class="grid bottom-grid">
+ <article class="panel devices" id="devices">
+  <div class="panel-title"><div><h2>Connected devices</h2><p>Sensor and controller connection overview</p></div><button class="dots feedback" data-message="Device options preview.">•••</button></div>
+  <div class="device-row"><span class="dev-icon aqua">⌘</span><div><b>ESP32 Controller</b><small>Main control and Wi-Fi communication</small></div><span class="connected">● Online</span></div>
+  <div class="device-row"><span class="dev-icon blue">◉</span><div><b>Water quality sensors</b><small>pH · TDS · Turbidity · DS18B20</small></div><span class="connected">● Online</span></div>
+  <div class="device-row"><span class="dev-icon orange">⌁</span><div><b>Flow &amp; level sensors</b><small>Water usage and tank level</small></div><span class="connected">● Online</span></div>
+  <div class="device-row"><span class="dev-icon purple">⚙</span><div><b>Pump &amp; solenoid valves</b><small>Automated treatment controls</small><span class="connected">● Standby</span></div></div>
+ </article>
+ <article class="panel alerts">
+  <div class="panel-title"><div><h2>Recent alerts &amp; activities</h2><p>Latest system events</p></div><a href="#history" class="text-link">View all →</a></div>
+  <div class="alert-row"><span class="alert-icon green-bg">✓</span><div><b>Water quality check completed</b><small>All parameters are within configured limits.</small><time>Today, 10:42 AM</time></div></div>
+  <div class="alert-row"><span class="alert-icon blue-bg">↻</span><div><b>Sensor data synchronized</b><small>Latest readings sent to the database.</small><time>Today, 10:40 AM</time></div></div>
+  <div class="alert-row"><span class="alert-icon amber-bg">⚙</span><div><b>Treatment unit on standby</b><small>No automatic filtration currently required.</small><time>Today, 10:35 AM</time></div></div>
+ </article>
+</section>
+<section class="panel history" id="history">
+ <div class="panel-title"><div><h2>Recent water quality records</h2><p>Latest sensor readings and classifications</p></div><div class="history-actions"><input id="searchRecords" placeholder="Search records..." aria-label="Search records"><button class="btn light" id="historyExport">⇩ Export CSV</button></div></div>
+ <div class="table-wrap"><table><thead><tr><th>DATE &amp; TIME</th><th>pH</th><th>TDS (ppm)</th><th>TURBIDITY (NTU)</th><th>TEMP (°C)</th><th>FLOW (L/min)</th><th>STATUS</th></tr></thead><tbody id="recordRows">
+ <tr><td>Dec 08, 10:42 AM</td><td>7.2</td><td>285</td><td>2.1</td><td>26.4</td><td>3.8</td><td><span class="state normal">Normal</span></td></tr>
+ <tr><td>Dec 08, 10:30 AM</td><td>7.1</td><td>292</td><td>2.3</td><td>26.2</td><td>3.6</td><td><span class="state normal">Normal</span></td></tr>
+ <tr><td>Dec 08, 10:15 AM</td><td>7.3</td><td>301</td><td>2.0</td><td>26.1</td><td>3.9</td><td><span class="state normal">Normal</span></td></tr>
+ <tr><td>Dec 08, 10:00 AM</td><td>7.0</td><td>310</td><td>2.5</td><td>26.0</td><td>3.7</td><td><span class="state normal">Normal</span></td></tr>
+ </tbody></table></div>
+ <div class="table-note">Illustrative sample readings for the dashboard prototype <span>Not connected to physical sensors</span></div>
+</section>
+<footer><span>© 2026 Smart Poultry Water Quality Monitoring System</span><span>ESP32 · Laravel · MySQL · Data Analytics</span></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main>
+</div>
+<div class="backdrop" id="readingModal" aria-hidden="true"><form class="modal" id="readingForm"><div class="modal-head"><div><p class="eyebrow">MANUAL DATA ENTRY</p><h2>Add water quality reading</h2></div><button type="button" class="close" data-close="readingModal">×</button></div>
+<div class="form-grid"><label>pH level<input name="ph" type="number" min="0" max="14" step=".1" value="7.2" required></label><label>TDS (ppm)<input name="tds" type="number" min="0" step="1" value="285" required></label><label>Turbidity (NTU)<input name="turbidity" type="number" min="0" step=".1" value="2.1" required></label><label>Temperature (°C)<input name="temperature" type="number" step=".1" value="26.4" required></label><label>Flow (L/min)<input name="flow" type="number" min="0" step=".1" value="3.8" required></label></div>
+<div class="modal-actions"><button type="button" class="btn light" data-close="readingModal">Cancel</button><button class="btn primary">Save reading</button></div></form></div>
+<div class="backdrop" id="settingsModal" aria-hidden="true"><form class="modal" id="settingsForm"><div class="modal-head"><div><p class="eyebrow">CONFIGURATION</p><h2>Water quality thresholds</h2></div><button type="button" class="close" data-close="settingsModal">×</button></div>
+<p class="form-hint">Demo limits only. Confirm suitable poultry-water limits with a qualified specialist before real-world use.</p>
+<div class="form-grid"><label>Minimum pH<input name="phMin" type="number" min="0" max="14" step=".1" value="6.5"></label><label>Maximum pH<input name="phMax" type="number" min="0" max="14" step=".1" value="8.5"></label><label>Maximum TDS (ppm)<input name="tdsMax" type="number" min="0" value="500"></label><label>Maximum turbidity (NTU)<input name="turbMax" type="number" min="0" step=".1" value="5"></label></div>
+<div class="modal-actions"><button type="button" class="btn light" data-close="settingsModal">Cancel</button><button class="btn primary">Save thresholds</button></div></form></div>
+<script src="script.js"></script>
+</body></html>
